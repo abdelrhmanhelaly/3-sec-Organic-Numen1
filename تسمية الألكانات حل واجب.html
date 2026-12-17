@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسمية الألكانات - تدريبات متدرجة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- ========================================================= -->
+    <!-- ✅ إعدادات المعلم (غيّر البيانات هنا فتتغير في كل الصفحات) -->
+    <!-- ========================================================= -->
+    <script>
+        const TEACHER_CONFIG = {
+            name: "أ/ عبد الرحمن عبد الله",
+            phones: "01021779644 / 01118306928",
+            gradeNum: "3",
+            gradeName: "الثانوي",
+            quote: "قال ﷺ: «أحبُّ الأعمالِ إلى اللهِ أدومُها وإنْ قلَّ» (متفق عليه)"
+        };
+    </script>
+    <!-- ========================================================= -->
+
+    <style>
+        :root {
+            --maroon: #6e1423;
+            --green: #1b6e42;
+            --orange: #d97736;
+            --orange-light: #fdf3eb;
+            --blue-title: #1e4273;
+            --border-color: #8c2f39;
+            --text-dark: #222;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background: #eef1f4; color: var(--text-dark); line-height: 1.35; padding: 12px 0; }
+
+        /* قراءة الأرقام بالترتيب العربي الصحيح من اليمين لليسار */
+        .num-ltr {
+            direction: rtl;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-weight: 800;
+        }
+
+        /* شريط التحكم */
+        .control-bar {
+            max-width: 210mm; margin: 0 auto 12px auto; background: var(--maroon);
+            color: #fff; padding: 10px 18px; border-radius: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .control-bar button {
+            background: #fff; color: var(--maroon); border: none; padding: 5px 12px;
+            border-radius: 5px; font-weight: 700; cursor: pointer; margin-right: 6px; font-size: 12px;
+        }
+
+        /* ضبط صفحة A4 */
+        @page { size: A4; margin: 0; }
+        .page {
+            width: 210mm; height: 296mm; background: #fff; margin: 0 auto 15px auto;
+            position: relative; box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+            display: flex; flex-direction: column; justify-content: space-between;
+            overflow: hidden; page-break-after: always;
+        }
+
+        /* الهيدر */
+        .header { display: flex; align-items: center; justify-content: space-between; padding: 6px 20px 2px 20px; position: relative; }
+        .teacher-badge {
+            background: var(--maroon); color: #fff; padding: 4px 22px 4px 26px;
+            font-size: 14px; font-weight: 700; border-radius: 0 0 0 20px;
+            position: absolute; top: 0; right: 0;
+        }
+        .lesson-title {
+            flex: 1; text-align: center; font-size: 19.5px; font-weight: 800;
+            color: var(--blue-title); text-decoration: underline; text-underline-offset: 4px; margin-top: 4px;
+        }
+        .grade-badge {
+            width: 52px; height: 52px; border-radius: 50%; border: 2px dashed var(--orange);
+            background: var(--orange-light); color: var(--maroon);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-size: 9.5px; font-weight: 800; line-height: 1.05;
+        }
+        .grade-badge span.num { font-size: 16px; color: var(--orange); }
+
+        /* المحتوى */
+        .content { flex: 1; padding: 4px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+        .section-heading {
+            font-size: 13.5px; font-weight: 800; color: var(--green);
+            margin: 4px 0 3px 0; border-right: 4px solid var(--green); padding-right: 7px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .section-note {
+            font-size: 10px; color: var(--orange); font-weight: 700;
+            background: var(--orange-light); padding: 1px 7px; border-radius: 10px; border: 1px solid var(--orange);
+        }
+
+        /* شبكة الأسئلة */
+        .q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 4px; }
+        .q-card {
+            border: 1.2px solid var(--border-color); border-radius: 6px;
+            padding: 4px 8px; background: #fff; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .q-top { display: flex; align-items: center; margin-bottom: 2px; }
+        .q-num {
+            background: var(--maroon); color: #fff; width: 18px; height: 18px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; margin-left: 5px;
+        }
+        .q-text { font-size: 11px; font-weight: 700; color: #333; }
+
+        /* ====== رسم الصيغ الكيميائية على خط أفقي مستقيم ====== */
+        .chem-box {
+            direction: ltr;
+            background: #f8f9fa;
+            border: 1px dashed #b0bec5;
+            border-radius: 4px;
+            padding: 2px 5px;
+            margin: 2px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 49px;
+            font-family: 'Courier New', monospace;
+            font-size: 12.8px;
+            font-weight: 800;
+            color: #0b2545;
+        }
+        .chem-inline { white-space: nowrap; letter-spacing: 0.2px; }
+        .chem-chain {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+        .c-node {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+        }
+        .c-atom { line-height: 1; padding: 0 1px; }
+        .bond-h {
+            display: inline-flex;
+            align-items: center;
+            height: 44px;
+            margin: 0 1.5px;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .br-up {
+            position: absolute;
+            bottom: 29px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            color: #6e1423;
+            font-weight: 800;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .br-down {
+            position: absolute;
+            top: 29px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            color: #6e1423;
+            font-weight: 800;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .bond-v {
+            width: 1.5px;
+            height: 6px;
+            background: #0b2545;
+            margin: 1px 0;
+        }
+
+        /* الأزرار والإجابات */
+        .toggle-btn {
+            align-self: flex-start; background: var(--green); color: #fff; border: none;
+            border-radius: 4px; padding: 1px 7px; font-size: 9.5px; font-weight: 700; cursor: pointer; margin-top: 2px;
+        }
+        .answer-box {
+            display: none; margin-top: 2px; padding: 2px 6px; background: #f1f8f4;
+            border-right: 3px solid var(--green); border-radius: 3px; font-size: 10.5px; line-height: 1.25;
+        }
+        .answer-box.show { display: block; }
+        .answer-name { font-weight: 800; color: var(--maroon); }
+        .answer-why { font-size: 9.5px; color: #444; }
+
+        /* تنسيق جدول الألكانات وقواعد التسمية في الصفحة 3 */
+        .ref-table {
+            width: 100%; border-collapse: collapse; margin: 5px 0 8px 0; font-size: 12px; text-align: center;
+        }
+        .ref-table th {
+            background: var(--maroon); color: #fff; padding: 6px 8px; border: 1px solid var(--border-color); font-weight: 800;
+        }
+        .ref-table td {
+            padding: 5px 8px; border: 1px solid #d5b4b8; font-weight: 700; color: #222;
+        }
+        .ref-table tr:nth-child(even) td { background: #fdf6f6; }
+        .ref-table .formula {
+            direction: ltr; font-family: 'Courier New', monospace; font-weight: 800; color: var(--blue-title); font-size: 13px;
+        }
+        .rules-grid {
+            display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 4px;
+        }
+        .rule-card {
+            border: 1.2px solid var(--border-color); border-radius: 6px; padding: 7px 11px;
+            background: #fff; border-right: 5px solid var(--green);
+        }
+        .rule-card h4 {
+            color: var(--maroon); font-size: 13px; font-weight: 800; margin-bottom: 2px;
+        }
+        .rule-card p {
+            font-size: 11.5px; color: #333; line-height: 1.45; font-weight: 600;
+        }
+        .halo-badges {
+            display: flex; justify-content: space-around; gap: 6px; margin-top: 5px;
+        }
+        .halo-badge {
+            flex: 1; background: var(--orange-light); border: 1px dashed var(--orange);
+            border-radius: 6px; padding: 5px; text-align: center; font-size: 11.5px; font-weight: 800; color: var(--maroon);
+        }
+        .halo-badge span.en {
+            display: block; direction: ltr; color: var(--blue-title); font-family: 'Courier New', monospace; font-size: 12.5px;
+        }
+
+        /* الملاحظات */
+        .notes-box {
+            border: 1.2px solid var(--border-color); border-radius: 7px;
+            display: flex; overflow: hidden; margin-top: 4px;
+        }
+        .notes-label {
+            background: var(--orange-light); color: var(--green); font-weight: 800; font-size: 12px;
+            padding: 4px 8px; display: flex; align-items: center; justify-content: center;
+            border-left: 1.2px solid var(--border-color); min-width: 72px; text-align: center;
+        }
+        .notes-content { padding: 4px 9px; font-size: 10.5px; line-height: 1.4; }
+
+        /* الفوتر */
+        .footer { position: relative; padding-top: 14px; }
+        .page-num-circle {
+            width: 24px; height: 24px; border: 1.2px solid var(--border-color); border-radius: 50%;
+            background: #fff; color: var(--maroon); font-weight: 800; font-size: 11px;
+            display: flex; align-items: center; justify-content: center;
+            position: absolute; top: 2px; right: 38px; z-index: 2;
+        }
+        .footer-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            border-top: 2px solid var(--maroon); padding: 3px 20px; font-size: 11px; font-weight: 700; color: var(--maroon);
+        }
+        .footer-phones {
+            background: var(--maroon); color: #fff; padding: 3px 18px;
+            border-radius: 0 16px 0 0; margin-left: -20px; direction: ltr; font-size: 11.5px;
+        }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .control-bar, .toggle-btn { display: none !important; }
+            .page { margin: 0; box-shadow: none; width: 210mm; height: 296mm; }
+            .answer-box { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-bar">
+        <div><strong>لوحة تحكم المعلم:</strong> في المتصفح يمكنك إخفاء/إظهار الإجابات | عند الطباعة تظهر الإجابات في الـ PDF</div>
+        <div>
+            <button onclick="toggleAll(true)">إظهار الكل</button>
+            <button onclick="toggleAll(false)">إخفاء الكل</button>
+            <button onclick="window.print()">طباعة / حفظ كـ PDF</button>
+        </div>
+    </div>
+
+    <!-- ==================== الصفحة 1: أساسيات الهالوجينات ==================== -->
+    <div class="page">
+        <div class="header">
+            <div class="teacher-badge js-teacher-name"></div>
+            <div class="lesson-title">تدريبات متدرجة على تسمية الألكانات (IUPAC)</div>
+            <div class="grade-badge"><span>الصف</span><span class="num js-grade-num"></span><span class="js-grade-name"></span></div>
+        </div>
+
+        <div class="content">
+            <div>
+                <div class="section-heading">
+                    <span>أولاً: هالو ألكان (هالوجين واحد فقط)</span>
+                    <span class="section-note">الترقيم من الطرف الأقرب للهالوجين</span>
+                </div>
+                <div class="q-grid">
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">1</span><span class="q-text">سمّ المركب التالي بنظام الأيوباك:</span></div>
+                        <div class="chem-box"><span class="chem-inline">CH₃ — CH₂ — CH₂ — Br</span></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">1</span>- برومو بروبان</div><div class="answer-why">السلسلة 3 كربون، والترقيم من اليمين الأقرب للبروم.</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">2</span><span class="q-text">سمّ المركب التالي بنظام الأيوباك:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="c-atom">CH₃</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₃</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">2</span>- كلورو بروبان</div><div class="answer-why">الكلور على ذرة الكربون رقم 2 من أي طرف.</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">3</span><span class="q-text">سمّ المركب التالي بنظام الأيوباك:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="c-atom">CH₃</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>F</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₃</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">2</span>- فلورو بيوتان</div><div class="answer-why">السلسلة 4 كربون، والترقيم من اليسار الأقرب للفلور.</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">4</span><span class="q-text">سمّ المركب التالي بنظام الأيوباك:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="c-atom">CH₃</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>I</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₃</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">3</span>- أيودو بنتان</div><div class="answer-why">السلسلة 5 كربون، واليود في المنتصف (رقم 3).</div></div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <span>ثانياً: هالوجينان مختلفان (الترقيم وأولوية الأبجدية)</span>
+                    <span class="section-note">عند التساوي: الأبجدية الإنجليزية</span>
+                </div>
+                <div class="q-grid">
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">5</span><span class="q-text">سمّ المركب التالي:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="c-atom">CH₃</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Br</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₃</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">2</span>- برومو - <span class="num-ltr">3</span>- كلورو بيوتان</div><div class="answer-why">المجموع متساوٍ، نعطي الرقم الأقل للبروم (B قبل C).</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">6</span><span class="q-text">سمّ المركب التالي:</span></div>
+                        <div class="chem-box"><span class="chem-inline">Br — CH₂ — CH₂ — CH₂ — Cl</span></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">1</span>- برومو - <span class="num-ltr">3</span>- كلورو بروبان</div><div class="answer-why">التساوي في الترقيم (<span class="num-ltr">1,3</span>) يحسم لصالح البروم أبجدياً.</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">7</span><span class="q-text">سمّ المركب التالي:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="c-atom">CH₃</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Br</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₃</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">4</span>- برومو - <span class="num-ltr">2</span>- كلورو هكسان</div><div class="answer-why">الترقيم من اليسار (أقرب تفرع 2)، والكتابة أبجدياً.</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">8</span><span class="q-text">سمّ المركب التالي:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="c-atom">CH₃</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>I</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>F</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₃</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">3</span>- فلورو - <span class="num-ltr">2</span>- أيودو بنتان</div><div class="answer-why">الترقيم من اليسار (<span class="num-ltr">2,3</span>)، ثم الترتيب الأبجدي (F قبل I).</div></div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <span>ثالثاً: هالوجينات متماثلة (ثنائي - ثلاثي - رباعي)</span>
+                    <span class="section-note">مثال 12 بالأقواس للتدريب</span>
+                </div>
+                <div class="q-grid">
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">9</span><span class="q-text">سمّ المركب التالي:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="c-atom">CH₃</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">C</span><span class="br-down"><span class="bond-v"></span><span>Cl</span></span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₃</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">2,2</span>- ثنائي كلورو بيوتان</div><div class="answer-why">تفرعان متماثلان على نفس الكربون، يكرر الرقم 2.</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">10</span><span class="q-text">سمّ المركب التالي:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="c-atom">CH₃</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Br</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Br</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₃</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">2,3</span>- ثنائي برومو بيوتان</div><div class="answer-why">الترقيم من أي طرف يعطي (<span class="num-ltr">2,3</span>).</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">11</span><span class="q-text">سمّ المركب التالي:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₃</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">1,2,4</span>- ثلاثي كلورو بنتان</div><div class="answer-why">الترقيم من اليسار يعطي أقل مجموع (<span class="num-ltr">1,2,4</span>).</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">12</span><span class="q-text">صيغة مكثفة بأقواس (تدريب):</span></div>
+                        <div class="chem-box"><span class="chem-inline">Cl-CH₂-CH₂-C(Br)₂-C(Br)₂-CH₃</span></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">3,3,4,4</span>- رباعي برومو - <span class="num-ltr">1</span>- كلورو بنتان</div><div class="answer-why">نهمل كلمة (رباعي) عند الترتيب الأبجدي؛ البروم يسبق الكلور.</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notes-box">
+                <div class="notes-label">ملاحظات<br>هامة</div>
+                <div class="notes-content">
+                    • <b>الترتيب الأبجدي اللاتيني:</b> Bromo (B) ثم Chloro (C) ثم Ethyl (E) ثم Fluoro (F) ثم Iodo (I) ثم Methyl (M) ثم Nitro (N) ثم Phenyl (P) ثم Propyl (P).<br>
+                    • عند المقارنة الأبجدية <b>تُهمل</b> المقدمات (ثنائي، ثلاثي، رباعي) وتُقارن أسماء المجموعات الأصلية فقط.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="page-num-circle">1</div>
+            <div class="footer-bar">
+                <div class="js-footer-quote"></div>
+                <div class="footer-phones js-teacher-phones"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== الصفحة 2: تدريبات متقدمة على الهالوجينات ==================== -->
+    <div class="page">
+        <div class="header">
+            <div class="teacher-badge js-teacher-name"></div>
+            <div class="lesson-title">تابع: تدريبات متقدمة على الهالوجينات</div>
+            <div class="grade-badge"><span>الصف</span><span class="num js-grade-num"></span><span class="js-grade-name"></span></div>
+        </div>
+
+        <div class="content">
+            <div>
+                <div class="section-heading">
+                    <span>رابعاً: تعارض الكثرة والأبجدية في الهالوجينات</span>
+                    <span class="section-note">قاعدة: أقل مجموع يتفوق على الأبجدية</span>
+                </div>
+                <div class="q-grid">
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">13</span><span class="q-text">تفرعان متماثلان مقابل بروم:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="c-atom">CH₃</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">C</span><span class="br-down"><span class="bond-v"></span><span>Cl</span></span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Br</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₃</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">3</span>- برومو - <span class="num-ltr">2,2</span>- ثنائي كلورو بيوتان</div><div class="answer-why">الترقيم من اليسار (2+2+3=7) أقل من اليمين (2+3+3=8).</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">14</span><span class="q-text">طرفية الهالوجين وتساوي الموضع الأول:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>F</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Br</span><span class="bond-v"></span></span><span class="c-atom">CH₂</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">4</span>- برومو - <span class="num-ltr">1</span>- كلورو - <span class="num-ltr">2</span>- فلورو بيوتان</div><div class="answer-why">الترقيم من اليسار (<span class="num-ltr">1,2,4</span>) أقل مجموع من اليمين (<span class="num-ltr">1,3,4</span>).</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">15</span><span class="q-text">تعدد الهالوجينات على كربون طرفي:</span></div>
+                        <div class="chem-box"><span class="chem-inline">F₃C — CH₂ — CHBr — CH₃</span></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">3</span>- برومو - <span class="num-ltr">1,1,1</span>- ثلاثي فلورو بيوتان</div><div class="answer-why">الترقيم من اليسار لأن (<span class="num-ltr">1,1,1,3</span>) أقل مجموع من اليمين.</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">16</span><span class="q-text">أربع ذرات هالوجين متماثلة:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">CH</span><span class="br-down"><span class="bond-v"></span><span>Cl</span></span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">CH</span><span class="br-down"><span class="bond-v"></span><span>Cl</span></span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">1,1,3,3</span>- رباعي كلورو بروبان</div><div class="answer-why">مركب متماثل؛ يُكرر الرقم لكل ذرة كلور على حدة.</div></div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <span>خامساً: الهالوجينات الأربعة معاً وتسمية الصيغ المكثفة</span>
+                    <span class="section-note">انتبه للأقواس وتكرار الذرات</span>
+                </div>
+                <div class="q-grid">
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">17</span><span class="q-text">الأربعة هالوجينات على سلسلة واحدة:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="br-up"><span>F</span><span class="bond-v"></span></span><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>I</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Br</span><span class="bond-v"></span></span><span class="c-atom">CH₂</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">1</span>- برومو - <span class="num-ltr">2</span>- كلورو - <span class="num-ltr">4</span>- فلورو - <span class="num-ltr">3</span>- أيودو بيوتان</div><div class="answer-why">تساوى الترقيم (<span class="num-ltr">1,2,3,4</span>) فبدأنا بالبروم (B).</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">18</span><span class="q-text">مركب إيثان مشهور (الهالوثان):</span></div>
+                        <div class="chem-box"><span class="chem-inline">CF₃ — CH(Cl)(Br)</span></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">2</span>- برومو - <span class="num-ltr">2</span>- كلورو - <span class="num-ltr">1,1,1</span>- ثلاثي فلورو إيثان</div><div class="answer-why">الترقيم من اليسار لأن الكربون الأول يحمل 3 تفرعات.</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">19</span><span class="q-text">صيغة مكثفة بها مجموعة ميثيلين:</span></div>
+                        <div class="chem-box"><span class="chem-inline">Br-(CH₂)₃-CH(Cl)-CH₃</span></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">1</span>- برومو - <span class="num-ltr">4</span>- كلورو بنتان</div><div class="answer-why">السلسلة 5 كربون؛ والتساوي (<span class="num-ltr">1,4</span>) يحسم للبروم.</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">20</span><span class="q-text">هالوجينات مختلفة على نفس الكربون:</span></div>
+                        <div class="chem-box"><div class="chem-chain">
+                            <span class="c-node"><span class="c-atom">CH₃</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Br</span><span class="bond-v"></span></span><span class="c-atom">C</span><span class="br-down"><span class="bond-v"></span><span>F</span></span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="br-up"><span>Cl</span><span class="bond-v"></span></span><span class="c-atom">CH</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₂</span></span><span class="bond-h">—</span>
+                            <span class="c-node"><span class="c-atom">CH₃</span></span>
+                        </div></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">2</span>- برومو - <span class="num-ltr">3</span>- كلورو - <span class="num-ltr">2</span>- فلورو بنتان</div><div class="answer-why">الترقيم من اليسار (<span class="num-ltr">2,2,3</span>) ثم الكتابة أبجدياً (B, C, F).</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">21</span><span class="q-text">مركب متماثل (التساوي في الترقيم):</span></div>
+                        <div class="chem-box"><span class="chem-inline">I-CH₂-CH(Cl)-CH₂-Br</span></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">1</span>- برومو - <span class="num-ltr">2</span>- كلورو - <span class="num-ltr">3</span>- أيودو بروبان</div><div class="answer-why">الترقيم من اليمين الأقرب للبروم (B قبل I).</div></div>
+                    </div>
+
+                    <div class="q-card">
+                        <div class="q-top"><span class="q-num">22</span><span class="q-text">صيغة مكثفة متقدمة (تحدي):</span></div>
+                        <div class="chem-box"><span class="chem-inline">CH₂(Cl)-C(Br)₂-CH₂-CH(I)-CH₃</span></div>
+                        <button class="toggle-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+                        <div class="answer-box"><div class="answer-name"><span class="num-ltr">2,2</span>- ثنائي برومو - <span class="num-ltr">1</span>- كلورو - <span class="num-ltr">4</span>- أيودو بنتان</div><div class="answer-why">الترقيم من اليسار لأن أقرب تفرع هو رقم 1.</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notes-box">
+                <div class="notes-label">ملخص<br>الأولويات</div>
+                <div class="notes-content">
+                    • <b>الترتيب المنطقي للتفكير:</b> (1) حدد أطول سلسلة مستمرة ← (2) رقّم من الطرف الأقرب لأول تفرع ← (3) عند التساوي اختر المجموع الأقل ← (4) عند التساوي التام اختر الأسبق أبجدياً.<br>
+                    • عند كتابة الأرقام المتجاورة تُفصل بفاصلة عربية وتُقرأ من اليمين لليسار بالترتيب التصاعدي (مثال: <span class="num-ltr">2,3</span> أو <span class="num-ltr">1,2,4</span>).
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="page-num-circle">2</div>
+            <div class="footer-bar">
+                <div class="js-footer-quote"></div>
+                <div class="footer-phones js-teacher-phones"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== الصفحة 3: أول 10 ألكانات + قواعد التسمية ==================== -->
+    <div class="page">
+        <div class="header">
+            <div class="teacher-badge js-teacher-name"></div>
+            <div class="lesson-title">مرجع الطالب: الألكانات العشرة وقواعد التسمية</div>
+            <div class="grade-badge"><span>الصف</span><span class="num js-grade-num"></span><span class="js-grade-name"></span></div>
+        </div>
+
+        <div class="content">
+            <div>
+                <div class="section-heading">
+                    <span>أولاً: أول 10 مركبات في سلسلة الألكانات</span>
+                    <span class="section-note">الصيغة العامة: CₙH₂ₙ₊₂</span>
+                </div>
+                <table class="ref-table">
+                    <thead>
+                        <tr>
+                            <th>عدد ذرات الكربون</th>
+                            <th>اسم الألكان</th>
+                            <th>الصيغة الجزيئية</th>
+                            <th>البادئة اللاتينية</th>
+                            <th>عدد ذرات الكربون</th>
+                            <th>اسم الألكان</th>
+                            <th>الصيغة الجزيئية</th>
+                            <th>البادئة اللاتينية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td><td>ميثان</td><td class="formula">CH₄</td><td>ميثـ (Meth)</td>
+                            <td>6</td><td>هكسان</td><td class="formula">C₆H₁₄</td><td>هكسـ (Hex)</td>
+                        </tr>
+                        <tr>
+                            <td>2</td><td>إيثان</td><td class="formula">C₂H₆</td><td>إيثـ (Eth)</td>
+                            <td>7</td><td>هبتان</td><td class="formula">C₇H₁₆</td><td>هبتـ (Hept)</td>
+                        </tr>
+                        <tr>
+                            <td>3</td><td>بروبان</td><td class="formula">C₃H₈</td><td>بروبـ (Prop)</td>
+                            <td>8</td><td>أوكتان</td><td class="formula">C₈H₁₈</td><td>أوكتـ (Oct)</td>
+                        </tr>
+                        <tr>
+                            <td>4</td><td>بيوتان</td><td class="formula">C₄H₁₀</td><td>بيوتـ (But)</td>
+                            <td>9</td><td>نونان</td><td class="formula">C₉H₂₀</td><td>نونـ (Non)</td>
+                        </tr>
+                        <tr>
+                            <td>5</td><td>بنتان</td><td class="formula">C₅H₁₂</td><td>بنتـ (Pent)</td>
+                            <td>10</td><td>ديكان</td><td class="formula">C₁₀H₂₂</td><td>ديكـ (Dec)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="section-heading">
+                    <span>ثانياً: أسماء الهالوجينات وترتيبها الأبجدي اللاتيني</span>
+                    <span class="section-note">تُكتب في الاسم حسب ترتيب الحروف الإنجليزية</span>
+                </div>
+                <div class="halo-badges">
+                    <div class="halo-badge">1. برومو (Br)<span class="en">Bromo (B)</span></div>
+                    <div class="halo-badge">2. كلورو (Cl)<span class="en">Chloro (C)</span></div>
+                    <div class="halo-badge">3. فلورو (F)<span class="en">Fluoro (F)</span></div>
+                    <div class="halo-badge">4. أيودو (I)<span class="en">Iodo (I)</span></div>
+                </div>
+
+                <div class="section-heading" style="margin-top: 10px;">
+                    <span>ثالثاً: قواعد التسمية (IUPAC) المطلوبة لحل هذا الملف</span>
+                </div>
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <h4>1. تحديد أطول سلسلة كربونية مستمرة:</h4>
+                        <p>نعدّ ذرات الكربون المتصلة في أطول سلسلة متصلة ونسمّيها باسم الألكان المقابل من الجدول أعلاه (مع الانتباه إلى أن مجموعة <b>(CH₂)<sub>n</sub></b> داخل الأقواس تُعد من ضمن السلسلة المستمرة وليست فرعاً).</p>
+                    </div>
+
+                    <div class="rule-card">
+                        <h4>2. الترقيم من الطرف الأقرب لأول تفرع:</h4>
+                        <p>نرقّم ذرات الكربون في السلسلة من الطرف الأقرب لأول ذرة هالوجين (أقرب تفرع). مثال: إذا كان أول تفرع على رقم 2 من اليسار و3 من اليمين، نرقّم من اليسار مباشرة.</p>
+                    </div>
+
+                    <div class="rule-card">
+                        <h4>3. قاعدة المجموع الأقل (تتفوق على الأبجدية):</h4>
+                        <p>إذا تساوى رقم أول تفرع من الطرفين، نجمع أرقام مواضع جميع التفرعات من كل طرف، ونختار الاتجاه الذي يعطي <b>أقل مجموع</b> حتى لو خالف الترتيب الأبجدي (مثل مثال 13: <span class="num-ltr">2+2+3=7</span> أقل من <span class="num-ltr">2+3+3=8</span>).</p>
+                    </div>
+
+                    <div class="rule-card">
+                        <h4>4. قاعدة التساوي التام (الأولوية للأبجدية الإنجليزية):</h4>
+                        <p>إذا تساوى الترقيم والمجموع تماماً من الطرفين، نعطي الرقم الأقل للهالوجين <b>الأسبق أبجدياً باللغة الإنجليزية</b> (مثلاً: البروم <b>B</b> يسبق الكلور <b>C</b>، والفلور <b>F</b> يسبق اليود <b>I</b>).</p>
+                    </div>
+
+                    <div class="rule-card">
+                        <h4>5. تكرار التفرعات المتماثلة والمقدمات:</h4>
+                        <p>عند وجود أكثر من ذرة متماثلة من نفس الهالوجين، نستخدم المقدمات: <b>ثنائي</b> (2)، <b>ثلاثي</b> (3)، <b>رباعي</b> (4)، مع تكرار الرقم لكل ذرة حتى لو كانت على نفس الكربون (مثال: <span class="num-ltr">2,2</span>- ثنائي كلورو). <br><b>ملاحظة هامة:</b> تُهمل هذه المقدمات تماماً عند المقارنة الأبجدية.</p>
+                    </div>
+
+                    <div class="rule-card">
+                        <h4>6. الصيغ المكثفة والأقواس:</h4>
+                        <p>الذرات الموجودة داخل أقواس بجانب ذرة كربون مثل <b>C(Br)₂</b> أو <b>CH(Cl)(Br)</b> تعني أنها <b>تفرعات</b> مرتبطة بذرة الكربون تلك وليست ضمن السلسلة. أما <b>-(CH₂)₃-</b> فتُفك كـ 3 ذرات كربون متتالية داخل السلسلة.</p>
+                    </div>
+
+                    <div class="rule-card">
+                        <h4>7. كتابة الاسم النهائي:</h4>
+                        <p>نرتب أسماء التفرعات في الاسم النهائي <b>أبجدياً باللاتينية</b> دائماً (بغض النظر عن أرقامها)، ونضع شرطة (<b>-</b>) بين الرقم والاسم، وفاصلة عربية (<b>،</b>) بين الأرقام المتجاورة، ثم نختم باسم الألكان.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notes-box">
+                <div class="notes-label">خلاصة<br>الحل</div>
+                <div class="notes-content">
+                    <b>خطواتك بالترتيب في كل سؤال:</b><br>
+                    (1) حدد أطول سلسلة كربون ← (2) حدد التفرعات وأرقامها من الطرف الأقرب ← (3) عند التساوي احسب المجموع الأقل ← (4) عند التساوي التام اختر الأسبق أبجدياً ← (5) اكتب الاسم بالترتيب الأبجدي الإنجليزي.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="page-num-circle">3</div>
+            <div class="footer-bar">
+                <div class="js-footer-quote"></div>
+                <div class="footer-phones js-teacher-phones"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.js-teacher-name').forEach(el => el.textContent = TEACHER_CONFIG.name);
+        document.querySelectorAll('.js-teacher-phones').forEach(el => el.textContent = TEACHER_CONFIG.phones);
+        document.querySelectorAll('.js-grade-num').forEach(el => el.textContent = TEACHER_CONFIG.gradeNum);
+        document.querySelectorAll('.js-grade-name').forEach(el => el.textContent = TEACHER_CONFIG.gradeName);
+        document.querySelectorAll('.js-footer-quote').forEach(el => el.textContent = TEACHER_CONFIG.quote);
+
+        // تحويل الفواصل داخل الأرقام إلى فواصل عربية مع تثبيت القراءة من اليمين لليسار
+        document.querySelectorAll('.num-ltr').forEach(el => {
+            el.style.direction = 'rtl';
+            el.textContent = el.textContent.replace(/,/g, '، ');
+        });
+
+        function toggleAnswer(btn) {
+            const box = btn.nextElementSibling;
+            box.classList.toggle('show');
+            btn.textContent = box.classList.contains('show') ? 'إخفاء الإجابة' : 'إظهار الإجابة';
+        }
+        function toggleAll(show) {
+            document.querySelectorAll('.answer-box').forEach(box => {
+                const btn = box.previousElementSibling;
+                box.classList.toggle('show', show);
+                btn.textContent = show ? 'إخفاء الإجابة' : 'إظهار الإجابة';
+            });
+        }
+    </script>
+</body>
+</html>
